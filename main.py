@@ -20,9 +20,9 @@ while True:
     choice = input("\nChoose an option: ")
 
     if choice == "1":
-        name = input("\nEnter your name: ")
-        phone = input("Enter your phone number: ")
-        email = input("Enter your email: ")
+        name = input("\nEnter the contact's name: ")
+        phone = input("Enter the contact's phone number: ")
+        email = input("Enter the contact's email: ")
 
         contact = Contact(name, phone, email)
         manager.add_contact(contact)
@@ -36,10 +36,9 @@ while True:
             print("No contacts found")
         else:
             for saved_contact in contacts:
-                print("\n")
-                print(saved_contact.name)
-                print(saved_contact.phone)
-                print(saved_contact.email)
+                print(f"\nName: {saved_contact.name}")
+                print(f"Phone: {saved_contact.phone}")
+                print(f"Email: {saved_contact.email}")
 
     elif choice == "3":
         search_term = input("\nEnter a name to search for: ")
@@ -87,8 +86,12 @@ while True:
         print("\nContacts saved successfully")
 
     elif choice == "6":
-        manager.load_contacts()
-        print("\nContacts loaded successfully")
+        loaded = manager.load_contacts()
+
+        if loaded:
+            print("\nContacts loaded successfully.")
+        else:
+            print("\nNo saved contacts file was found.")
 
     elif choice == "7":
         print("\nGoodbye!")

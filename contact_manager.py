@@ -44,13 +44,18 @@ class ContactManager:
                 "email": contact.email
             })
 
-        with open("contacts.json", "w") as file:
-            json.dump(contact_list, file, indent=4)
+        with open("contacts.json", "w", encoding="utf-8") as file:
+            json.dump(contact_list, file, indent=4, ensure_ascii=False)
 
     def load_contacts(self):
         """Load contacts from a JSON file"""
-        with open("contacts.json", "r") as file:
-            contact_data = json.load(file)
+
+        try:
+            with open("contacts.json", "r", encoding="utf-8") as file:
+                contact_data = json.load(file)
+
+        except FileNotFoundError:
+            return False
 
         self.contacts = []
 
@@ -61,3 +66,5 @@ class ContactManager:
                 contact_dict["email"]
             )
             self.contacts.append(contact)
+
+        return True

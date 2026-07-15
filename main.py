@@ -54,10 +54,41 @@ while True:
                 print(f"Email: {contact.email}")
 
     elif choice == "4":
+        search_term = input("\nEnter the name of the contact you wish to delete: ")
+        matches = manager.search_contacts(search_term)
+
+        if not matches:
+            print("\nNo matching contacts found.")
+
+        elif len(matches) == 1:
+            manager.delete_contact(matches[0])
+            print("\nContact deleted successfully")
+
+        else:
+            print("\nMultiple contacts found:")
+
+            for index, contact in enumerate(matches, start=1):
+                print(f"{index}. {contact.name} - {contact.phone} - {contact.email}")
+
+            try:
+                choice_index = int(input("\nChoose which contact to delete: ")) - 1
+
+                if 0 <= choice_index < len(matches):
+                    manager.delete_contact(matches[choice_index])
+                    print("\nContact deleted successfully")
+                else:
+                    print("\nInvalid selection.")
+
+            except ValueError:
+                print("\nPlease enter a number.")
 
     elif choice == "5":
+        manager.save_contacts()
+        print("\nContacts saved successfully")
 
     elif choice == "6":
+        manager.load_contacts()
+        print("\nContacts loaded successfully")
 
     elif choice == "7":
         print("\nGoodbye!")

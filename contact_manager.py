@@ -1,7 +1,7 @@
 # Responsible for: storing, adding, removing, searching, viewing, saving and loading contacts.
 # Business logic
 from contact import Contact
-
+import json
 
 class ContactManager:
     """Manages a collection of Contact objects"""
@@ -31,13 +31,33 @@ class ContactManager:
 
     def delete_contact(self, contact):
         """Delete contact in the list"""
-        # Returns the matching contacts and lets main.py ask the user which one to delete
+        self.contacts.remove(contact)
 
     def save_contacts(self):
-        """Save contact in the list"""
+        """Save all contacts to a JSON file"""
+        contact_list = []
+
+        for contact in self.contacts:
+            contact_list.append({
+                "name": contact.name,
+                "phone": contact.phone,
+                "email": contact.email
+            })
+
+        with open("contacts.json", "w") as file:
+            json.dump(contact_list, file, indent=4)
 
     def load_contacts(self):
-        """Load contact in the list"""
-        # After loading, returned as a dictionary, ContactManger should turn this back into a contact object
-        # 1. Read JSON, 2. Loop through each dictionary, 3. Create a contact, 4. Add it to self.contacts
-        # JSON file = storage
+        """Load contacts from a JSON file"""
+        with open("contacts.json", "r") as file:
+            contact_data = json.load(file)
+
+        self.contacts = []
+
+        for contact_dict in contact_data:
+            contact = Contact(
+                contact_dict["name"],
+                contact_dict["phone"],
+                contact_dict["email"]
+            )
+            self.contacts.append(contact)

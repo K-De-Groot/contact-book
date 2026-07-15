@@ -1,3 +1,25 @@
-## View Menu
+# Responsible for: displaying the menu, reading user input, calling methods on ContactManager
+# Responsible for talking to the user
+# User interface
+from idlelib.mainmenu import menudefs
 
-print("===== CONTACT BOOK =====")
+from contact import Contact
+from contact_manager import ContactManager
+
+manager = ContactManager()
+
+contact = Contact(
+    "Kalisha",
+    "12345678",
+    "kalisha@example.com"
+)
+
+manager.add_contact(contact)
+
+contacts = manager.get_contacts()
+
+for saved_contact in contacts:
+    print(saved_contact.name)
+    print(saved_contact.phone)
+    print(saved_contact.email)
+

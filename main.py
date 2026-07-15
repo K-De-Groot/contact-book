@@ -8,10 +8,14 @@ from contact_manager import ContactManager
 
 manager = ContactManager()
 
+name = input("\nEnter your name: ")
+phone = input("Enter your phone number: ")
+email = input("Enter your email: ")
+
 contact = Contact(
-    "Kalisha",
-    "12345678",
-    "kalisha@example.com"
+    name,
+    phone,
+    email
 )
 
 manager.add_contact(contact)

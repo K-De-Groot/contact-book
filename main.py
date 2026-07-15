@@ -1,29 +1,49 @@
 # Responsible for: displaying the menu, reading user input, calling methods on ContactManager
 # Responsible for talking to the user
 # User interface
-from idlelib.mainmenu import menudefs
 
 from contact import Contact
 from contact_manager import ContactManager
 
 manager = ContactManager()
 
-name = input("\nEnter your name: ")
-phone = input("Enter your phone number: ")
-email = input("Enter your email: ")
+while True:
+    print("\n===== CONTACT BOOK =====")
+    print("1. Add Contact")
+    print("2. View Contacts")
+    print("3. Search Contact")
+    print("4. Delete Contact")
+    print("5. Save Contacts")
+    print("6. Load Contacts")
+    print("7. Exit")
 
-contact = Contact(
-    name,
-    phone,
-    email
-)
+    choice = input("\nChoose an option: ")
 
-manager.add_contact(contact)
+    if choice == "1":
+        name = input("\nEnter your name: ")
+        phone = input("Enter your phone number: ")
+        email = input("Enter your email: ")
 
-contacts = manager.get_contacts()
+        contact = Contact(name, phone, email)
+        manager.add_contact(contact)
 
-for saved_contact in contacts:
-    print(saved_contact.name)
-    print(saved_contact.phone)
-    print(saved_contact.email)
+        print("\nContact added successfully")
 
+    elif choice == "2":
+        contacts = manager.get_contacts()
+
+        if not contacts:
+            print("No contacts found")
+        else:
+            for saved_contact in contacts:
+                print("\n")
+                print(saved_contact.name)
+                print(saved_contact.phone)
+                print(saved_contact.email)
+
+    elif choice == "7":
+        print("\nGoodbye!")
+        break
+
+    else:
+        print("Invalid option. Please choose between 1 and 7.")

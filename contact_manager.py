@@ -20,8 +20,14 @@ class ContactManager:
         return self.contacts
 
     def search_contacts(self, search_term):
-        """Search contacts in the list"""
-        # Returns a list of contact objects
+        """Return contacts whose names contain the search term."""
+        results = []
+
+        for contact in self.contacts:
+            if search_term.lower() in contact.name.lower():
+                results.append(contact)
+
+        return results
 
     def delete_contact(self, contact):
         """Delete contact in the list"""

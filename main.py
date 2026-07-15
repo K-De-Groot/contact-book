@@ -41,6 +41,24 @@ while True:
                 print(saved_contact.phone)
                 print(saved_contact.email)
 
+    elif choice == "3":
+        search_term = input("\nEnter a name to search for: ")
+        matches = manager.search_contacts(search_term)
+
+        if not matches:
+            print("\nNo matching contacts found.")
+        else:
+            for contact in matches:
+                print(f"\nName: {contact.name}")
+                print(f"Phone: {contact.phone}")
+                print(f"Email: {contact.email}")
+
+    elif choice == "4":
+
+    elif choice == "5":
+
+    elif choice == "6":
+
     elif choice == "7":
         print("\nGoodbye!")
         break

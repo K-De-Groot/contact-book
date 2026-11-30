@@ -7,3 +7,6 @@
 # Python cache
 __pycache__/
 *.py[cod]
+
+# Local contact data
+contacts.json
